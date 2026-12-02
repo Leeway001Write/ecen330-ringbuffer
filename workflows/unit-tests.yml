@@ -1,0 +1,30 @@
+name: Unit Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run Unity Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      UNITY_ROOT: ${{ github.workspace }}/Unity
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Get Unity framework
+        run: git clone --depth 1 --branch v2.6.1 https://github.com/ThrowTheSwitch/Unity.git "$UNITY_ROOT"
+
+      - name: Build tests
+        run: bash build.sh
+
+      - name: Run unit tests
+        run: ./build/test_runner

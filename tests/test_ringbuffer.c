@@ -1,0 +1,642 @@
+/* ========================================
+ * Ring Buffer Unit Tests
+ * Educational unit testing exercise using Unity framework
+ *
+ * Instructions for Students:
+ * - Each test follows the AAA pattern (Arrange, Act, Assert)
+ * - Fill in the TODO sections in each test
+ * - Use Unity assertion macros (see README.md for list)
+ * - See README.md for how to build and run the tests
+ * ========================================
+*/
+
+#include <stdint.h>
+#include <stdbool.h>
+#include <string.h>
+#include "ringbuffer.h"
+#include "test_ringbuffer.h"
+#include "unity.h"
+
+
+/* ==========================================
+ * INITIALIZATION TESTS
+ * ========================================== */
+
+/**
+ * Test: RINGBUFFER_Init should properly initialize the buffer structure
+ *
+ * Learning objective: Understand how initialization sets up the buffer state
+ */
+void test_RINGBUFFER_Init_ShouldSetupBufferCorrectly(void)
+{
+    /* === ARRANGE === */
+    /* Declare a ringbuffer_t variable */
+    ringbuffer_t rb;
+
+    /* Declare a uint8_t array to hold 10 elements */
+    uint8_t buffer[10];
+
+    const uint16_t CAPACITY = 10;
+    const uint16_t ELEM_SIZE = sizeof(uint8_t);
+
+    /* === ACT === */
+    /* Call RINGBUFFER_Init with the ringbuffer, array, capacity, and element size */
+    RINGBUFFER_Init(&rb, buffer, CAPACITY, ELEM_SIZE);
+
+    /* === ASSERT === */
+    /* Verify that the buffer is empty after initialization */
+    TEST_ASSERT_TRUE(RINGBUFFER_IsEmpty(&rb));
+
+    /* Verify that GetCount returns 0 */
+    TEST_ASSERT_EQUAL_UINT16(0, RINGBUFFER_GetCount(&rb));
+}
+
+
+/* ==========================================
+ * PUSH/POP SINGLE ELEMENT - NORMAL CASES
+ * ========================================== */
+
+/**
+ * Test: RINGBUFFER_Push should successfully add a single element
+ *
+ * Learning objective: Understand basic push operation and state changes
+ */
+void test_RINGBUFFER_Push_ShouldAddSingleElement(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[5];
+    uint8_t test_value = 42;
+
+    RINGBUFFER_Init(&rb, buffer, 5, sizeof(uint8_t));
+
+    /* === ACT === */
+    /* TODO: Push the test_value into the ringbuffer and store the result */
+
+
+    /* === ASSERT === */
+    /* TODO: Verify that Push returned true (success) */
+
+
+    /* TODO: Verify that the buffer is no longer empty */
+
+
+    /* TODO: Verify that GetCount returns 1 */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/**
+ * Test: RINGBUFFER_Pop should successfully remove a single element
+ *
+ * Learning objective: Understand basic pop operation and data retrieval
+ */
+void test_RINGBUFFER_Pop_ShouldRemoveSingleElement(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[5];
+    uint8_t push_value = 99;
+    uint8_t pop_value = 0;
+
+    RINGBUFFER_Init(&rb, buffer, 5, sizeof(uint8_t));
+    RINGBUFFER_Push(&rb, &push_value);
+
+    /* === ACT === */
+    /* TODO: Pop an element from the ringbuffer into pop_value */
+
+
+    /* === ASSERT === */
+    /* TODO: Verify that Pop returned true (success) */
+
+
+    /* TODO: Verify that the popped value matches the pushed value */
+    /* Hint: Use TEST_ASSERT_EQUAL_UINT8 */
+
+
+    /* TODO: Verify that the buffer is now empty */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/**
+ * Test: RINGBUFFER should handle multiple push/pop operations
+ *
+ * Learning objective: Understand FIFO behavior with multiple elements
+ */
+void test_RINGBUFFER_Push_Pop_ShouldHandleMultipleElements(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[5];
+    uint8_t values[] = {10, 20, 30};
+    uint8_t result = 0;
+
+    RINGBUFFER_Init(&rb, buffer, 5, sizeof(uint8_t));
+
+    /* Push three values */
+    for (int i = 0; i < 3; i++) {
+        RINGBUFFER_Push(&rb, &values[i]);
+    }
+
+    /* === ACT & ASSERT === */
+    /* TODO: Pop the first value and verify it equals 10 */
+
+
+
+    /* TODO: Pop the second value and verify it equals 20 */
+
+
+
+    /* TODO: Pop the third value and verify it equals 30 */
+
+
+
+    /* TODO: Verify buffer is now empty */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/* ==========================================
+ * PUSH/POP SINGLE ELEMENT - EDGE CASES
+ * ========================================== */
+
+/**
+ * Test: RINGBUFFER_Push should fail when buffer is full
+ *
+ * Learning objective: Understand overflow protection
+ */
+void test_RINGBUFFER_Push_ShouldReturnFalseWhenFull(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[3];  /* Small buffer for easy testing */
+    uint8_t value = 1;
+
+    RINGBUFFER_Init(&rb, buffer, 3, sizeof(uint8_t));
+
+    /* Fill the buffer completely */
+    /* TODO: Push 3 elements to fill the buffer */
+
+
+
+
+    /* === ACT === */
+    /* TODO: Try to push one more element (should fail) */
+
+
+    /* === ASSERT === */
+    /* TODO: Verify that the push returned false */
+
+
+    /* TODO: Verify that IsFull returns true */
+
+
+    /* TODO: Verify that GetCount still returns 3 (capacity) */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/**
+ * Test: RINGBUFFER_Pop should fail when buffer is empty
+ *
+ * Learning objective: Understand underflow protection
+ */
+void test_RINGBUFFER_Pop_ShouldReturnFalseWhenEmpty(void)
+{
+    /* === ARRANGE === */
+    /* TODO: Initialize an empty ringbuffer */
+
+
+
+
+    /* === ACT === */
+    /* TODO: Try to pop from the empty buffer */
+
+
+
+    /* === ASSERT === */
+    /* TODO: Verify that pop returned false */
+
+
+    /* TODO: Verify that IsEmpty returns true */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/**
+ * Test: RINGBUFFER_Pop with NULL pointer should discard element
+ *
+ * Learning objective: Understand the discard functionality
+ */
+void test_RINGBUFFER_Pop_WithNullPointer_ShouldDiscardElement(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[5];
+    uint8_t value = 77;
+
+    RINGBUFFER_Init(&rb, buffer, 5, sizeof(uint8_t));
+    RINGBUFFER_Push(&rb, &value);
+
+    /* === ACT === */
+    /* TODO: Pop with NULL pointer to discard the element */
+
+
+    /* === ASSERT === */
+    /* TODO: Verify that pop returned true (success) */
+
+
+    /* TODO: Verify that the buffer is now empty */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/* ==========================================
+ * BLOCK OPERATIONS - NORMAL CASES
+ * ========================================== */
+
+/**
+ * Test: RINGBUFFER_PushBlock should add multiple elements at once
+ *
+ * Learning objective: Understand block operations for efficiency
+ */
+void test_RINGBUFFER_PushBlock_ShouldAddMultipleElements(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[10];
+    uint8_t data[] = {11, 22, 33, 44, 55};
+    const uint16_t COUNT = 5;
+
+    RINGBUFFER_Init(&rb, buffer, 10, sizeof(uint8_t));
+
+    /* === ACT === */
+    /* TODO: Push the block of 5 elements */
+
+
+    /* === ASSERT === */
+    /* TODO: Verify that PushBlock returned true */
+
+
+    /* TODO: Verify that GetCount returns 5 */
+
+
+    /* TODO: Pop and verify the first element is 11 */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/**
+ * Test: RINGBUFFER_PeekBlock should preview without removing
+ *
+ * Learning objective: Understand non-destructive read operations
+ */
+void test_RINGBUFFER_PeekBlock_ShouldPreviewWithoutRemoving(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[10];
+    uint8_t input[] = {5, 6, 7, 8};
+    uint8_t output[4] = {0};
+
+    RINGBUFFER_Init(&rb, buffer, 10, sizeof(uint8_t));
+    RINGBUFFER_PushBlock(&rb, input, 4);
+
+    /* === ACT === */
+    /* TODO: Peek at 4 elements */
+
+
+    /* === ASSERT === */
+    /* TODO: Verify that PeekBlock returned true */
+
+
+    /* TODO: Verify the peeked data matches input */
+    /* Hint: Use TEST_ASSERT_EQUAL_UINT8_ARRAY */
+
+
+    /* TODO: Verify that GetCount is still 4 (data not removed) */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/* ==========================================
+ * BLOCK OPERATIONS - EDGE CASES
+ * ========================================== */
+
+/**
+ * Test: RINGBUFFER_PushBlock should fail when insufficient space
+ *
+ * Learning objective: Understand all-or-nothing behavior
+ */
+void test_RINGBUFFER_PushBlock_ShouldReturnFalseWhenInsufficientSpace(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[5];
+    uint8_t data1[] = {1, 2, 3};
+    uint8_t data2[] = {4, 5, 6, 7};  /* 4 elements - too many for remaining space */
+
+    RINGBUFFER_Init(&rb, buffer, 5, sizeof(uint8_t));
+    RINGBUFFER_PushBlock(&rb, data1, 3);  /* Now 3/5 full, 2 spaces left */
+
+    /* === ACT === */
+    /* TODO: Try to push 4 elements when only 2 spaces remain */
+
+
+    /* === ASSERT === */
+    /* TODO: Verify that PushBlock returned false */
+
+
+    /* TODO: Verify that GetCount is still 3 (no partial push) */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/**
+ * Test: RINGBUFFER_PeekBlock should fail when insufficient data
+ *
+ * Learning objective: Understand peek limitations
+ */
+void test_RINGBUFFER_PeekBlock_ShouldReturnFalseWhenInsufficientData(void)
+{
+    /* === ARRANGE === */
+    /* TODO: Create a ringbuffer with only 2 elements in it */
+
+
+
+
+
+    /* === ACT === */
+    /* TODO: Try to peek 5 elements when only 2 are available */
+
+
+
+    /* === ASSERT === */
+    /* TODO: Verify that PeekBlock returned false */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/* ==========================================
+ * STATUS QUERY TESTS
+ * ========================================== */
+
+/**
+ * Test: RINGBUFFER_IsEmpty should return true after initialization
+ *
+ * Learning objective: Understand initial state
+ */
+void test_RINGBUFFER_IsEmpty_ShouldReturnTrueAfterInit(void)
+{
+    /* === ARRANGE === */
+    /* TODO: Initialize a new ringbuffer */
+
+
+
+
+    /* === ACT & ASSERT === */
+    /* TODO: Verify IsEmpty returns true */
+
+
+    /* TODO: Verify GetCount returns 0 */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/**
+ * Test: RINGBUFFER_IsFull should return true when at capacity
+ *
+ * Learning objective: Understand full state detection
+ */
+void test_RINGBUFFER_IsFull_ShouldReturnTrueWhenFull(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[4];
+    uint8_t value = 1;
+
+    RINGBUFFER_Init(&rb, buffer, 4, sizeof(uint8_t));
+
+    /* Fill buffer to capacity */
+    for (int i = 0; i < 4; i++) {
+        RINGBUFFER_Push(&rb, &value);
+    }
+
+    /* === ACT & ASSERT === */
+    /* TODO: Verify IsFull returns true */
+
+
+    /* TODO: Verify GetCount returns capacity (4) */
+
+
+    /* TODO: Verify IsEmpty returns false */
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/**
+ * Test: RINGBUFFER_GetCount should return accurate count
+ *
+ * Learning objective: Understand count tracking through operations
+ */
+void test_RINGBUFFER_GetCount_ShouldReturnCorrectCount(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[10];
+    uint8_t value = 1;
+
+    RINGBUFFER_Init(&rb, buffer, 10, sizeof(uint8_t));
+
+    /* === ACT & ASSERT === */
+    /* TODO: Verify count is 0 initially */
+
+
+    /* Push 3 elements */
+    /* TODO: Push 3 elements and verify count is 3 */
+
+
+
+
+    /* Pop 1 element */
+    /* TODO: Pop 1 element and verify count is 2 */
+
+
+
+    /* Push 2 more */
+    /* TODO: Push 2 more and verify count is 4 */
+
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/* ==========================================
+ * WRAPAROUND TESTS
+ * ========================================== */
+
+/**
+ * Test: RINGBUFFER should handle head wraparound correctly
+ *
+ * Learning objective: Understand circular buffer behavior
+ */
+void test_RINGBUFFER_Wraparound_ShouldHandleHeadWrap(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[4];  /* Small buffer to force wraparound */
+    uint8_t value;
+    uint8_t result;
+
+    RINGBUFFER_Init(&rb, buffer, 4, sizeof(uint8_t));
+
+    /* Fill buffer */
+    for (uint8_t i = 0; i < 4; i++) {
+        value = i + 1;  /* Values: 1, 2, 3, 4 */
+        RINGBUFFER_Push(&rb, &value);
+    }
+
+    /* Remove 2 elements to make space */
+    RINGBUFFER_Pop(&rb, &result);  /* Remove 1 */
+    RINGBUFFER_Pop(&rb, &result);  /* Remove 2 */
+    /* Buffer now contains: [_, _, 3, 4] with tail at index 2 */
+
+    /* === ACT === */
+    /* TODO: Push two new values (5 and 6) - this will wrap head around */
+
+
+
+
+    /* === ASSERT === */
+    /* TODO: Verify buffer has 4 elements */
+
+
+    /* TODO: Pop all 4 elements and verify they are 3, 4, 5, 6 (FIFO order) */
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/**
+ * Test: RINGBUFFER should handle multiple fill/empty cycles
+ *
+ * Learning objective: Understand buffer reusability
+ */
+void test_RINGBUFFER_FillEmptyFill_ShouldHandleMultipleCycles(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[3];
+    uint8_t value, result;
+
+    RINGBUFFER_Init(&rb, buffer, 3, sizeof(uint8_t));
+
+    /* === ACT & ASSERT - Cycle 1 === */
+    /* TODO: Fill buffer with values 10, 20, 30 */
+
+
+
+
+    /* TODO: Verify IsFull returns true */
+
+
+    /* TODO: Empty the buffer completely */
+
+
+
+
+    /* TODO: Verify IsEmpty returns true */
+
+
+    /* === ACT & ASSERT - Cycle 2 === */
+    /* TODO: Fill buffer again with values 40, 50, 60 */
+
+
+
+
+    /* TODO: Pop first value and verify it's 40 */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
+
+
+/* ==========================================
+ * FLUSH TEST
+ * ========================================== */
+
+/**
+ * Test: RINGBUFFER_Flush should reset buffer to empty state
+ *
+ * Learning objective: Understand buffer reset functionality
+ */
+void test_RINGBUFFER_Flush_ShouldResetBuffer(void)
+{
+    /* === ARRANGE === */
+    ringbuffer_t rb;
+    uint8_t buffer[5];
+    uint8_t values[] = {1, 2, 3};
+
+    RINGBUFFER_Init(&rb, buffer, 5, sizeof(uint8_t));
+    RINGBUFFER_PushBlock(&rb, values, 3);
+
+    /* Verify buffer has data before flush */
+    TEST_ASSERT_EQUAL_UINT16(3, RINGBUFFER_GetCount(&rb));
+
+    /* === ACT === */
+    /* TODO: Flush the buffer */
+
+
+    /* === ASSERT === */
+    /* TODO: Verify buffer is empty */
+
+
+    /* TODO: Verify GetCount returns 0 */
+
+
+    /* TODO: Verify IsEmpty returns true */
+
+
+    /* Remove this line once you've completed the test above */
+    TEST_FAIL_MESSAGE("Test not implemented - remove this line after completing TODOs");
+}
