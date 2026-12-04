@@ -59,7 +59,7 @@ void RINGBUFFER_Init(ringbuffer_t *rb, void *buffer, uint16_t capacity, uint16_t
  */
 static uint16_t advance_index(uint16_t idx, uint16_t cap) {
     // Increment and wrap around using modulo
-    return (uint16_t)((idx + 1U) % (cap + 1U));
+    return (uint16_t)((idx + 1U) % (cap));
 }
 
 /**
