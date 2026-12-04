@@ -470,7 +470,7 @@ void test_RINGBUFFER_GetCount_ShouldReturnCorrectCount(void)
     uint8_t buffer[10];
     uint8_t value = 1;
 
-    uint8_t *data;
+    uint8_t data;
 
     RINGBUFFER_Init(&rb, buffer, 10, sizeof(uint8_t));
 
@@ -487,7 +487,7 @@ void test_RINGBUFFER_GetCount_ShouldReturnCorrectCount(void)
 
     /* Pop 1 element */
     /* TODO: Pop 1 element and verify count is 2 */
-    RINGBUFFER_Pop(&rb, data);
+    RINGBUFFER_Pop(&rb, &data);
     TEST_ASSERT_EQUAL_UINT16(2, RINGBUFFER_GetCount(&rb));
 
 
